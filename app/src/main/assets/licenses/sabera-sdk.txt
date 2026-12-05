@@ -1,0 +1,8 @@
+SABERA App SDK（jp.jig.sabera.app.sdk:sabera-app-core 1.1.5）
+提供: 株式会社jig.jp
+
+SDK 本体は Apache License 2.0 の対象外で、SABERA App SDK 利用規約が適用されます。
+https://github.com/jig-SABERA/sabera-sdk-packages/blob/main/TERMS.md
+
+このアプリは SABERA に対応していますが、株式会社jig.jp による推奨・提携・保証を
+受けたものではありません。このアプリに関する責任は、アプリの提供者が負います。

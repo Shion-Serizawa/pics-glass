@@ -1,0 +1,11 @@
+*.iml
+.gradle/
+.kotlin/
+local.properties
+.idea/
+build/
+.DS_Store
+
+# 署名鍵などを置かないため
+*.jks
+*.keystore

@@ -1,0 +1,37 @@
+[tools]
+java = "temurin-17.0.20+101"
+android-sdk = "23.0"
+
+[env]
+# mise run のタスクにもSDKの場所を渡す（mise exec ではプラグインが設定するが、タスクでは渡らないため）
+ANDROID_HOME = "{{ env.LOCALAPPDATA }}/mise/installs/android-sdk/23.0"
+_.path = ["{{ env.LOCALAPPDATA }}/mise/installs/android-sdk/23.0/platform-tools"]
+
+# タスクは Windows でも ./gradlew とリダイレクトが動くよう bash で実行する（Git Bash など）
+[tasks.build]
+shell = "bash -c"
+description = "デバッグAPKをビルドする"
+run = "./gradlew :app:assembleDebug"
+
+[tasks.test]
+shell = "bash -c"
+description = "ユニットテスト（PICS解析・描画・RLE見積もり）"
+run = "./gradlew :app:testDebugUnitTest"
+
+[tasks.install]
+shell = "bash -c"
+description = "接続中のAndroidにインストールして起動する"
+run = [
+  "./gradlew :app:installDebug && adb shell am start -n shigo.sabera.picsglass/.MainActivity",
+]
+
+[tasks.preview]
+shell = "bash -c"
+description = "グラスに送った最新フレームのプレビューPNGを build/preview.png に取り出す"
+run = "mkdir -p build && adb exec-out run-as shigo.sabera.picsglass cat files/glass_preview.png > build/preview.png"
+
+[tasks.screenshot]
+shell = "bash -c"
+description = "スマホ画面のスクリーンショットを build/phone.png に取り出す"
+run = "mkdir -p build && adb exec-out screencap -p > build/phone.png"
+

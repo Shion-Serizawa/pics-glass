@@ -1,0 +1,20 @@
+PICS Glass
+Copyright 2026 Shion-Serizawa
+
+このアプリは Apache License 2.0 で提供します（LICENSE）。
+
+このアプリには、次のソフトウェアに由来する部分が含まれます。
+
+- ble-pics-viewer
+  Copyright (c) 2025 Tsubasa Yumura
+  MIT License
+  高度化PICS パケットの解析方法（app/.../pics/PicsPacket.kt）を移植
+
+- Sabera App SDK Samples
+  Copyright 2026 株式会社jig.jp
+  Apache License 2.0
+  グラスへの接続手順・端末の記憶（MainActivity.kt / PicsGlassApp.kt）を改変して利用
+
+このアプリは SABERA App SDK（株式会社jig.jp）を利用しています。SDK 本体は Apache License 2.0
+の対象外で、SABERA App SDK 利用規約が適用されます。SDK に同梱の Opus (libopus) は
+BSD 3-Clause License です。詳細は THIRD_PARTY_NOTICES.md を参照してください。
